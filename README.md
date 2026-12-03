@@ -44,3 +44,7 @@ mu evaluate --ratio 0.1 --seed 42 --output retrain.json
       url={https://arxiv.org/abs/2605.05871},
 }
 ```
+
+## Acknowledgments
+
+We thank Harry24k for sharing the [machine-unlearning-pytorch](https://github.com/Harry24k/machine-unlearning-pytorch) repository.
