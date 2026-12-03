@@ -44,3 +44,7 @@ mu evaluate --ratio 0.1 --seed 42 --output retrain.json
       url={https://arxiv.org/abs/2605.05871},
 }
 ```
+
+## 감사의 글
+
+[machine-unlearning-pytorch](https://github.com/Harry24k/machine-unlearning-pytorch) 프로젝트를 공개해 주신 Harry24k님께 감사드립니다.
