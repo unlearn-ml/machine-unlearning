@@ -19,20 +19,6 @@ from machine_unlearning import splits
 from machine_unlearning import training
 
 _HUGGING_FACE = 'https://huggingface.co/ResearchBrother/machine-unlearning'
-_SHARED_MODELS = {
-    'original.pt': (
-        'f4b2c44061599da3993f4180504bd81ffae7c9d51d614c526701cf161b6054a8'
-    ),
-    'retrain_ratio_0.1_seed_42.pt': (
-        '49c3b7e7cffc62018f7dbc3b10594a4ffbc08f7b59e93c9ffbee4c5396f33ccb'
-    ),
-    'retrain_ratio_0.1_seed_128.pt': (
-        '0eb70ba825d67ec520d21ef7273acd3b490332b86c5ee134ac06a63f506f002e'
-    ),
-    'retrain_ratio_0.1_seed_199.pt': (
-        '5dca5c402688ba63683808fe58597b96c8e759084b4ddde1a6810a783cee6715'
-    ),
-}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -305,15 +291,19 @@ def _split(
 def _hugging_face_model(
     parser: argparse.ArgumentParser, name: str
 ) -> pathlib.Path:
-  if name not in _SHARED_MODELS:
+  config = json.loads(_download('config.json').read_text(encoding='utf-8'))
+  file = f'cifar100_resnet18/{name}'
+  if file not in config['sha256']:
     parser.error(f'{_HUGGING_FACE} has no {name}; give --checkpoint.')
-  path = pathlib.Path('models', 'cifar100_resnet18', name)
+  return _download(file, config['sha256'][file])
+
+
+def _download(file: str, checksum: str | None = None) -> pathlib.Path:
+  path = pathlib.Path('models', file)
   if not path.exists():
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.hub.download_url_to_file(
-        f'{_HUGGING_FACE}/resolve/main/cifar100_resnet18/{name}',
-        str(path),
-        hash_prefix=_SHARED_MODELS[name],
+        f'{_HUGGING_FACE}/resolve/main/{file}', str(path), hash_prefix=checksum
     )
   return path
 
