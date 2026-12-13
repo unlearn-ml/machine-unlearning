@@ -34,14 +34,12 @@ mu evaluate --ratio 0.1 --seed 42 --output retrain.json
 ## 引用
 
 ```bibtex
-@misc{cai2026retainneutralsurrogatesminmaxunlearning,
+@inproceedings{
+      cai2026retainneutral,
       title={Retain-Neutral Surrogates for Min-Max Unlearning},
       author={Junhao Cai and Dohun Kim and Dowon Kim and Sung Il Choi and Chengjun Jin and Juhyun Park and Changhee Joo},
-      year={2026},
-      eprint={2605.05871},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2605.05871},
+      booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+      year={2026}
 }
 ```
 
